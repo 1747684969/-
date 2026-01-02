@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青少年情绪疏导助手</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-heart"></i>
+                    <h1>青少年情绪疏导助手</h1>
+                </div>
+                <div class="header-info">
+                    <span class="status-indicator">
+                        <i class="fas fa-circle online"></i>
+                        在线倾听
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎界面 -->
+            <div class="welcome-section" id="welcomeSection">
+                <div class="welcome-card">
+                    <div class="welcome-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h2>欢迎来到情绪疏导空间</h2>
+                    <p>我是你的专属倾听者，有什么烦恼都可以和我说</p>
+                    <div class="emotion-tags">
+                        <span class="emotion-tag exam"><i class="fas fa-book"></i> 考试焦虑</span>
+                        <span class="emotion-tag relationship"><i class="fas fa-users"></i> 人际矛盾</span>
+                        <span class="emotion-tag family"><i class="fas fa-home"></i> 家庭压力</span>
+                        <span class="emotion-tag self"><i class="fas fa-user"></i> 自我认同</span>
+                        <span class="emotion-tag mood"><i class="fas fa-cloud-rain"></i> 情绪低落</span>
+                    </div>
+                    <button class="start-chat-btn" onclick="startChat()">
+                        <i class="fas fa-comments"></i>
+                        开始对话
+                    </button>
+                </div>
+            </div>
+
+            <!-- 聊天界面 -->
+            <div class="chat-section" id="chatSection" style="display: none;">
+                <!-- 聊天消息区域 -->
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <h2>青少年情绪疏导助手</h2>
+                        <div class="header-controls">
+                            <button onclick="showHelp()" class="control-btn" title="帮助">
+                                <i class="fas fa-question-circle"></i>
+                            </button>
+                            <button onclick="clearChat()" class="control-btn" title="清空">
+                                <i class="fas fa-broom"></i>
+                            </button>
+                            <button onclick="resetChat()" class="control-btn" title="重置">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                        </div>
+                        <div class="choice-hint" id="choiceHint" style="display: none;">
+                            <small>💡 输入 A/B/C/D 选择对话方向</small>
+                        </div>
+                    </div>
+                    <div class="messages-area" id="messagesArea">
+                        <div class="message bot-message">
+                            <div class="message-avatar">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <div class="message-content">
+                                <div class="message-bubble">
+                                    你好！我是你的情绪疏导助手。有什么烦恼都可以和我说，我会认真倾听并提供支持。
+                                </div>
+                                <div class="message-time">刚刚</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 情绪指示器 -->
+                    <div class="emotion-indicator" id="emotionIndicator" style="display: none;">
+                        <div class="emotion-result">
+                            <i class="fas fa-brain"></i>
+                            <span id="emotionType">检测中...</span>
+                            <div class="emotion-confidence">
+                                <div class="confidence-bar">
+                                    <div class="confidence-fill" id="confidenceFill"></div>
+                                </div>
+                                <span id="confidenceText">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 输入区域 -->
+                <div class="input-area">
+                    <div class="input-container">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="输入你的消息...（按Enter发送，Ctrl+Enter换行）"
+                            rows="1"
+                            maxlength="500"
+                        ></textarea>
+                        <div class="input-actions">
+                            <button class="action-btn" onclick="clearChat()" title="清空对话">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="action-btn" onclick="resetChat()" title="重新开始">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                            <button class="send-btn" onclick="sendMessage()" title="发送消息">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="input-hints">
+                        <span><i class="fas fa-lightbulb"></i> 提示：可以输入"退出"结束对话，"重置"重新开始</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p><i class="fas fa-info-circle"></i> 本助手提供基础情绪支持，如情况严重请及时寻求专业帮助</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showHelp()"><i class="fas fa-question-circle"></i> 使用帮助</a>
+                    <a href="#" onclick="showAbout()"><i class="fas fa-heart"></i> 关于我们</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 加载动画 -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>正在思考...</p>
+        </div>
+    </div>
+
+    <!-- 帮助模态框 -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> 使用帮助</h3>
+                <button class="close-btn" onclick="closeModal('helpModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h4>如何使用：</h4>
+                <ul>
+                    <li>在输入框中输入你的烦恼或感受</li>
+                    <li>按Enter键或点击发送按钮发送消息</li>
+                    <li>系统会自动识别你的情绪类型并提供支持</li>
+                    <li>可以输入"退出"结束对话，"重置"重新开始</li>
+                </ul>
+                <h4>支持的情绪类型：</h4>
+                <div class="help-emotions">
+                    <span><i class="fas fa-book"></i> 考试焦虑</span>
+                    <span><i class="fas fa-users"></i> 人际矛盾</span>
+                    <span><i class="fas fa-home"></i> 家庭压力</span>
+                    <span><i class="fas fa-user"></i> 自我认同</span>
+                    <span><i class="fas fa-cloud-rain"></i> 情绪低落</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关于模态框 -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-heart"></i> 关于我们</h3>
+                <button class="close-btn" onclick="closeModal('aboutModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>青少年情绪疏导助手是一个专为青少年设计的心理支持工具。</p>
+                <p>我们致力于提供温暖、专业的情绪支持，帮助青少年更好地面对成长中的挑战。</p>
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <strong>重要提醒：</strong>
+                    本助手提供基础情绪支持，如情况严重请及时寻求专业心理帮助。
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

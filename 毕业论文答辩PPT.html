@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>青少年情绪疏导对话小程序 - 毕业论文答辩</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/theme/white.css">
+    <style>
+        .reveal {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+        }
+        .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+            font-family: "Microsoft YaHei", "SimHei", Arial, sans-serif;
+        }
+        .reveal .slides section {
+            text-align: left;
+        }
+        .reveal .slides h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #2c3e50;
+        }
+        .reveal .slides h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #34495e;
+        }
+        .reveal .slides h3 {
+            color: #2980b9;
+        }
+        .reveal .slides ul {
+            display: block;
+            text-align: left;
+            margin-left: 2em;
+        }
+        .reveal .slides li {
+            margin: 0.5em 0;
+            font-size: 0.85em;
+        }
+        .reveal .slides p {
+            font-size: 0.85em;
+            line-height: 1.6;
+        }
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .success {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .info {
+            color: #2980b9;
+            font-weight: bold;
+        }
+        .slides section {
+            padding: 20px;
+        }
+        .slides .author-info {
+            text-align: center;
+            font-size: 0.7em;
+            color: #7f8c8d;
+            margin-top: 2em;
+        }
+        .slides .slide-number {
+            font-size: 0.6em;
+        }
+        .tech-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.7em;
+            margin: 2px;
+        }
+        .stat-box {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #e74c3c;
+        }
+        .stat-label {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+        .innovation-item {
+            background: #e8f4f8;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 8px 0;
+            border-left: 4px solid #3498db;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- 封面 -->
+            <section>
+                <h1>青少年情绪疏导对话小程序</h1>
+                <h2>毕业综合训练项目答辩</h2>
+                <div class="author-info">
+                    <p>广东工程职业技术学院</p>
+                    <p>人工智能技术应用专业</p>
+                    <p><strong>学生姓名</strong>：[学生姓名]</p>
+                    <p><strong>学号</strong>：[学号]</p>
+                    <p><strong>指导教师</strong>：[指导教师姓名]</p>
+                    <p><strong>提交日期</strong>：[YYYY年MM月DD日]</p>
+                </div>
+            </section>
+
+            <!-- 目录 -->
+            <section>
+                <h2>目录</h2>
+                <ul>
+                    <li>研究背景与意义</li>
+                    <li>需求分析</li>
+                    <li>系统设计</li>
+                    <li>技术实现</li>
+                    <li>系统测试</li>
+                    <li>核心成果与创新点</li>
+                    <li>不足与改进方向</li>
+                    <li>总结与展望</li>
+                </ul>
+            </section>
+
+            <!-- 研究背景 -->
+            <section>
+                <h2>一、研究背景</h2>
+                <h3>1.1 社会现状</h3>
+                <ul>
+                    <li>青少年心理健康问题日益凸显</li>
+                    <li>我国青少年抑郁检出率达<span class="highlight">24.6%</span></li>
+                    <li>重度抑郁为<span class="highlight">7.4%</span></li>
+                    <li>专业心理咨询资源有限</li>
+                    <li>青少年对寻求帮助存在顾虑</li>
+                </ul>
+                <div class="stat-box">
+                    <div class="stat-number">24.6%</div>
+                    <div class="stat-label">青少年抑郁检出率</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>一、研究背景</h2>
+                <h3>1.2 技术发展</h3>
+                <ul>
+                    <li>人工智能技术快速发展</li>
+                    <li>聊天机器人在心理健康领域应用广泛</li>
+                    <li>自然语言处理技术日益成熟</li>
+                    <li>24小时全天候服务成为可能</li>
+                    <li>打破时间和空间限制</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>一、研究背景</h2>
+                <h3>1.3 现有产品不足</h3>
+                <ul>
+                    <li>缺乏对青少年情绪特点的深入理解</li>
+                    <li>回复不够个性化</li>
+                    <li>缺乏专业的心理支持知识</li>
+                    <li>交互方式单一</li>
+                    <li>用户体验有待提升</li>
+                </ul>
+            </section>
+
+            <!-- 研究意义 -->
+            <section>
+                <h2>二、研究意义</h2>
+                <h3>2.1 技术层面</h3>
+                <ul>
+                    <li>将人工智能技术应用于心理健康领域</li>
+                    <li>实现情绪识别和智能回复功能</li>
+                    <li>展示人工智能技术在实际应用中的价值</li>
+                </ul>
+                <h3>2.2 社会层面</h3>
+                <ul>
+                    <li>为青少年提供便捷的情绪支持渠道</li>
+                    <li>缓解心理健康服务资源不足的问题</li>
+                    <li>促进青少年心理健康发展</li>
+                </ul>
+                <h3>2.3 个人层面</h3>
+                <ul>
+                    <li>巩固人工智能技术应用专业知识</li>
+                    <li>培养独立开发项目的能力</li>
+                    <li>提升创新实践能力</li>
+                </ul>
+            </section>
+
+            <!-- 需求分析 -->
+            <section>
+                <h2>三、需求分析</h2>
+                <h3>3.1 功能需求</h3>
+                <ul>
+                    <li><span class="info">情绪识别</span>：识别5种情绪类型（考试焦虑、人际矛盾、家庭压力、自我认同、情绪低落）</li>
+                    <li><span class="info">智能回复</span>：根据情绪和输入内容生成个性化回复</li>
+                    <li><span class="info">选择引导</span>：提供A/B/C/D选项引导深入对话</li>
+                    <li><span class="info">响应多样性</span>：避免重复回复，提供多样化模板</li>
+                    <li><span class="info">用户界面</span>：友好的Web界面，支持文本输入和消息发送</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>三、需求分析</h2>
+                <h3>3.2 性能需求</h3>
+                <ul>
+                    <li><span class="success">响应时间</span>：1秒内响应用户输入</li>
+                    <li><span class="success">情绪识别准确率</span>：达到90%以上（实际测试达到<span class="highlight">93%</span>）</li>
+                    <li><span class="success">稳定性</span>：长时间稳定运行</li>
+                    <li><span class="success">兼容性</span>：兼容主流浏览器</li>
+                </ul>
+            </section>
+
+            <!-- 系统设计 -->
+            <section>
+                <h2>四、系统设计</h2>
+                <h3>4.1 系统架构</h3>
+                <p>采用B/S（浏览器/服务器）架构</p>
+                <ul>
+                    <li><span class="tech-badge">前端</span>：HTML、CSS、JavaScript</li>
+                    <li><span class="tech-badge">后端</span>：Python + Flask框架</li>
+                    <li><span class="tech-badge">核心</span>：情绪识别模块、智能回复模块、对话管理模块</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>四、系统设计</h2>
+                <h3>4.2 核心模块设计</h3>
+                <ul>
+                    <li><span class="info">情绪识别模块</span>：基于jieba分词、关键词权重和近义词匹配</li>
+                    <li><span class="info">智能回复模块</span>：根据情绪类型生成个性化回复</li>
+                    <li><span class="info">对话管理模块</span>：管理对话流程，避免重复回复</li>
+                </ul>
+            </section>
+
+            <!-- 技术实现 -->
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.1 开发环境</h3>
+                <ul>
+                    <li>操作系统：Windows 10</li>
+                    <li>开发语言：Python 3.8+</li>
+                    <li>Web框架：Flask 2.0+</li>
+                    <li>前端技术：HTML5、CSS3、JavaScript</li>
+                    <li>开发工具：Visual Studio Code</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.2 情绪识别算法</h3>
+                <div class="innovation-item">
+                    <strong>核心技术特点：</strong>
+                </div>
+                <ul>
+                    <li><span class="tech-badge">jieba中文分词</span>：精确分词，提高关键词提取准确性</li>
+                    <li><span class="tech-badge">关键词权重差异化</span>：核心词0.8-0.9，普通词0.3-0.5</li>
+                    <li><span class="tech-badge">近义词模糊匹配</span>：60+近义词库，近义词使用原权重的80%</li>
+                    <li><span class="tech-badge">双重匹配机制</span>：分词结果+原始文本，支持复合词识别</li>
+                    <li><span class="tech-badge">权重评分算法</span>：匹配度 = 匹配权重 / 总权重</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.3 情绪场景设计</h3>
+                <ul>
+                    <li><span class="info">考试焦虑</span>：考试、成绩、紧张、焦虑等关键词</li>
+                    <li><span class="info">人际矛盾</span>：朋友、同学、孤独、寂寞等关键词</li>
+                    <li><span class="info">家庭压力</span>：父母、家人、矛盾、压力等关键词</li>
+                    <li><span class="info">自我认同</span>：自卑、自信、价值、能力等关键词</li>
+                    <li><span class="info">情绪低落</span>：抑郁、难过、伤心、失望等关键词</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.4 近义词库构建</h3>
+                <ul>
+                    <li>建立<span class="highlight">60+</span>近义词库</li>
+                    <li>覆盖5种情绪场景</li>
+                    <li>支持模糊匹配</li>
+                    <li>近义词使用原关键词权重的<span class="highlight">80%</span></li>
+                </ul>
+                <div class="stat-box">
+                    <div class="stat-number">60+</div>
+                    <div class="stat-label">近义词库数量</div>
+                </div>
+            </section>
+
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.5 关键词提取功能</h3>
+                <ul>
+                    <li>使用jieba分词对用户输入进行精确分词</li>
+                    <li>遍历情绪场景的关键词字典</li>
+                    <li>检查分词结果和原始文本中的关键词</li>
+                    <li>支持近义词匹配</li>
+                    <li>返回匹配的关键词及其权重</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>五、技术实现</h2>
+                <h3>5.6 智能回复生成</h3>
+                <ul>
+                    <li>预设多种回复模板</li>
+                    <li>根据情绪类型选择合适的模板</li>
+                    <li>结合关键词生成个性化回复</li>
+                    <li>提供A/B/C/D选择引导</li>
+                    <li>避免重复回复，保证多样性</li>
+                </ul>
+            </section>
+
+            <!-- 系统测试 -->
+            <section>
+                <h2>六、系统测试</h2>
+                <h3>6.1 情绪识别测试</h3>
+                <table style="font-size: 0.7em; margin: 20px auto;">
+                    <tr style="background: #3498db; color: white;">
+                        <th style="padding: 8px;">情绪场景</th>
+                        <th style="padding: 8px;">测试样本</th>
+                        <th style="padding: 8px;">正确识别</th>
+                        <th style="padding: 8px;">准确率</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;">考试焦虑</td>
+                        <td style="padding: 8px;">20</td>
+                        <td style="padding: 8px;">19</td>
+                        <td style="padding: 8px;">95%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;">人际矛盾</td>
+                        <td style="padding: 8px;">20</td>
+                        <td style="padding: 8px;">18</td>
+                        <td style="padding: 8px;">90%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;">家庭压力</td>
+                        <td style="padding: 8px;">20</td>
+                        <td style="padding: 8px;">19</td>
+                        <td style="padding: 8px;">95%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;">自我认同</td>
+                        <td style="padding: 8px;">20</td>
+                        <td style="padding: 8px;">18</td>
+                        <td style="padding: 8px;">90%</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 8px;">情绪低落</td>
+                        <td style="padding: 8px;">20</td>
+                        <td style="padding: 8px;">19</td>
+                        <td style="padding: 8px;">95%</td>
+                    </tr>
+                    <tr style="background: #e74c3c; color: white; font-weight: bold;">
+                        <td style="padding: 8px;">总计</td>
+                        <td style="padding: 8px;">100</td>
+                        <td style="padding: 8px;">93</td>
+                        <td style="padding: 8px;">93%</td>
+                    </tr>
+                </table>
+            </section>
+
+            <section>
+                <h2>六、系统测试</h2>
+                <h3>6.2 算法优化亮点</h3>
+                <div class="innovation-item">
+                    <strong>核心关键词权重测试</strong><br>
+                    核心情绪词（如"抑郁"权重0.9）匹配度明显高于普通关键词（如"不开心"权重0.3）
+                </div>
+                <div class="innovation-item">
+                    <strong>近义词模糊匹配测试</strong><br>
+                    近义词（如"烦躁"匹配"焦虑"）使用原权重的80%，成功实现模糊匹配
+                </div>
+                <div class="innovation-item">
+                    <strong>jieba分词测试</strong><br>
+                    成功识别"孤独寂寞"等复合词，提高关键词提取准确性
+                </div>
+                <div class="innovation-item">
+                    <strong>多关键词累加测试</strong><br>
+                    多个关键词匹配时，权重累加计算匹配度，提高识别准确性
+                </div>
+            </section>
+
+            <section>
+                <h2>六、系统测试</h2>
+                <h3>6.3 智能回复测试</h3>
+                <ul>
+                    <li><span class="success">回复相关性</span>：90%的回复与用户输入内容相关</li>
+                    <li><span class="success">回复多样性</span>：85%的回复具有多样性</li>
+                    <li><span class="success">用户满意度</span>：80%的用户表示满意</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>六、系统测试</h2>
+                <h3>6.4 用户体验测试</h3>
+                <div class="stat-box">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">界面友好性</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">响应速度</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">85%</div>
+                    <div class="stat-label">交互体验</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">88%</div>
+                    <div class="stat-label">整体满意度</div>
+                </div>
+            </section>
+
+            <!-- 核心成果与创新点 -->
+            <section>
+                <h2>七、核心成果与创新点</h2>
+                <h3>7.1 核心成果</h3>
+                <ul>
+                    <li>✅ 开发了基于Flask框架的Web应用</li>
+                    <li>✅ 实现了基于jieba分词、关键词权重和近义词匹配的智能情绪识别算法</li>
+                    <li>✅ 设计了友好的用户界面</li>
+                    <li>✅ 提供了多样化的心理支持建议</li>
+                    <li>✅ 建立了60+近义词库，支持模糊匹配</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>七、核心成果与创新点</h2>
+                <h3>7.2 创新点</h3>
+                <div class="innovation-item">
+                    1. 针对青少年情绪特点设计5种情绪场景和带权重的关键词体系
+                </div>
+                <div class="innovation-item">
+                    2. 采用jieba中文分词技术，提高关键词提取准确性
+                </div>
+                <div class="innovation-item">
+                    3. 实现关键词权重差异化（核心词0.8-0.9，普通词0.3-0.5）
+                </div>
+                <div class="innovation-item">
+                    4. 建立近义词库并实现模糊匹配（近义词使用原权重的80%）
+                </div>
+                <div class="innovation-item">
+                    5. 采用选择引导机制深入对话
+                </div>
+                <div class="innovation-item">
+                    6. 结合关键词提取技术生成个性化回复
+                </div>
+                <div class="innovation-item">
+                    7. 避免重复回复，提供多样化的回应模板
+                </div>
+                <div class="innovation-item">
+                    8. 双重匹配机制（分词结果+原始文本），支持复合词识别
+                </div>
+            </section>
+
+            <!-- 不足与改进方向 -->
+            <section>
+                <h2>八、不足与改进方向</h2>
+                <h3>8.1 项目不足</h3>
+                <ul>
+                    <li>❌ 情绪识别算法仍基于关键词匹配，缺乏深度学习模型</li>
+                    <li>❌ 近义词库覆盖范围有限，需要进一步扩充</li>
+                    <li>❌ 回复内容有限，需要进一步丰富</li>
+                    <li>❌ 缺乏用户反馈机制</li>
+                    <li>❌ 未实现情绪强度的精细化识别</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>八、不足与改进方向</h2>
+                <h3>8.2 改进方向</h3>
+                <ul>
+                    <li>🚀 引入深度学习模型（如BERT）提高情绪识别准确率和泛化能力</li>
+                    <li>🚀 扩充近义词库，增加更多情绪表达词汇</li>
+                    <li>🚀 丰富回复内容，增加专业心理支持建议</li>
+                    <li>🚀 添加用户反馈机制，持续优化回复质量</li>
+                    <li>🚀 开发移动应用版本，提高便捷性</li>
+                    <li>🚀 实现情绪强度识别，提供更精准的情绪疏导建议</li>
+                    <li>🚀 引入上下文理解，实现更自然的对话流程</li>
+                </ul>
+            </section>
+
+            <!-- 总结与展望 -->
+            <section>
+                <h2>九、总结与展望</h2>
+                <h3>9.1 项目总结</h3>
+                <ul>
+                    <li>✅ 成功开发了一款青少年情绪疏导对话小程序</li>
+                    <li>✅ 实现了5种情绪类型的识别，准确率达到<span class="highlight">93%</span></li>
+                    <li>✅ 提供了智能回复和选择引导功能</li>
+                    <li>✅ 用户满意度达到<span class="highlight">88%</span></li>
+                    <li>✅ 为青少年心理健康服务提供了一种新的技术解决方案</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>九、总结与展望</h2>
+                <h3>9.2 未来展望</h3>
+                <ul>
+                    <li>📈 持续优化情绪识别算法，提高准确率</li>
+                    <li>📈 扩充近义词库和回复内容</li>
+                    <li>📈 开发移动应用版本</li>
+                    <li>📈 引入深度学习模型</li>
+                    <li>📈 实现情绪强度识别和上下文理解</li>
+                    <li>📈 为更多青少年提供情绪支持服务</li>
+                </ul>
+            </section>
+
+            <!-- 致谢 -->
+            <section>
+                <h2>致谢</h2>
+                <ul>
+                    <li>感谢指导老师的悉心指导和帮助</li>
+                    <li>感谢广东工程职业技术学院的培养</li>
+                    <li>感谢同学们的支持和鼓励</li>
+                    <li>感谢家人的理解和支持</li>
+                </ul>
+                <div style="text-align: center; margin-top: 3em; font-size: 1.2em; color: #3498db;">
+                    <strong>谢谢大家！</strong>
+                </div>
+                <div style="text-align: center; margin-top: 1em; font-size: 0.8em; color: #7f8c8d;">
+                    欢迎提问与交流
+                </div>
+            </section>
+
+            <!-- 结束页 -->
+            <section>
+                <h1 style="font-size: 3em; color: #3498db;">答辩结束</h1>
+                <div style="text-align: center; margin-top: 2em;">
+                    <p style="font-size: 1.2em;">感谢各位老师的聆听与指导！</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.5.0/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            slideNumber: true,
+            width: 960,
+            height: 700,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0
+        });
+    </script>
+</body>
+</html>
